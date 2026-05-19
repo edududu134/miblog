@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empleo Joven, Progreso Real</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple-dark: #26215C;
+    --purple-mid: #534AB7;
+    --purple-light: #EEEDFE;
+    --purple-text: #3C3489;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --green-light: #EAF3DE;
+    --green-dark: #27500A;
+    --bg: #F7F6F2;
+    --card: #FFFFFF;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: rgba(0,0,0,0.09);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--purple-dark);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--purple-mid); }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--purple-mid); }
+
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+
+
+  .hero {
+    background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-mid) 65%, #7F77DD 100%);
+    padding: 5rem 0 4rem;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 350px; height: 350px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 60px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Arial Black', sans-serif;
+    font-size: clamp(32px, 6vw, 52px);
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 24px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    flex-wrap: wrap;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+  
+  .stats-section { margin-bottom: 3rem; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(83,74,183,0.12);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--purple-mid);
+    font-weight: 700;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+ 
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  
+  .articles-section { margin-bottom: 3rem; }
+  .article-featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 14px;
+    transition: box-shadow 0.2s;
+  }
+  .article-featured:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.08); }
+  .article-featured img {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    object-fit: cover;
+    display: block;
+  }
+  .articles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+  .article-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .article-card:hover {
+    box-shadow: 0 8px 28px rgba(0,0,0,0.09);
+    transform: translateY(-2px);
+  }
+  .article-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+  }
+  .article-body { padding: 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .tag-purple { background: var(--purple-light); color: var(--purple-text); }
+  .tag-teal   { background: var(--teal-light);   color: #085041; }
+  .tag-green  { background: var(--green-light);  color: var(--green-dark); }
+  .tag-coral  { background: var(--coral-light);  color: #4A1B0C; }
+  .article-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    line-height: 1.4;
+    margin-bottom: 7px;
+    color: var(--text);
+  }
+  .article-excerpt {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 12px;
+    flex: 1;
+  }
+  .article-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #aaa;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: auto;
+  }
+  .read-more {
+    font-size: 13px;
+    color: var(--purple-mid);
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .read-more:hover { text-decoration: underline; }
+
+ 
+  .videos-section { margin-bottom: 3rem; }
+  .videos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .video-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    display: block;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .video-card:hover {
+    box-shadow: 0 8px 24px rgba(83,74,183,0.14);
+    transform: translateY(-2px);
+  }
+  .video-thumb {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .vt1 { background: linear-gradient(135deg, #26215C, #534AB7); }
+  .vt2 { background: linear-gradient(135deg, #085041, #1D9E75); }
+  .vt3 { background: linear-gradient(135deg, #0C447C, #378ADD); }
+  .vt4 { background: linear-gradient(135deg, #3B6D11, #639922); }
+  .play-btn {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.18);
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; color: white;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .video-card:hover .play-btn {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.08);
+  }
+  .yt-badge {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .video-info { padding: .9rem 1.1rem; }
+  .video-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.45;
+    margin-bottom: 5px;
+  }
+  .video-sub { font-size: 12px; color: #aaa; }
+
+
+  .tips-section {
+    background: var(--purple-light);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 3rem;
+    border: 1px solid rgba(83,74,183,0.15);
+  }
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 1.25rem;
+  }
+  .tip-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    border: 1px solid rgba(83,74,183,0.1);
+    transition: box-shadow 0.2s;
+  }
+  .tip-card:hover { box-shadow: 0 4px 14px rgba(83,74,183,0.12); }
+  .tip-icon {
+    width: 36px; height: 36px;
+    background: var(--purple-light);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .tip-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .tip-text span {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--purple-dark);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 13px;
+  }
+  footer strong { color: #fff; }
+  footer a { color: #AFA9EC; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .article-featured { grid-template-columns: 1fr; }
+    .article-featured img { height: 200px; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .videos-grid { grid-template-columns: 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">✦ <span>Empleo</span>Joven</a>
+  <div class="nav-links">
+    <a href="#articulos">Artículos</a>
+    <a href="#videos">Videos</a>
+    <a href="#tips">Consejos</a>
+    <a href="https://www.gob.pe/jovenes-productivos" target="_blank">Jóvenes Productivos</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-badge">✦ Blog Académico</div>
+    <h1>Empleo joven,<br>progreso real</h1>
+    <img
+        src="https://actualidadlaboral.com/wp-content/uploads/2019/06/work-jovenes.jpg"
+        width="900"
+        height="500"
+      >
+    <p>Información, herramientas y perspectivas para que los jóvenes encuentren su lugar en el mercado laboral peruano y latinoamericano.</p>
+    <div class="hero-meta">
+      <span>📅 Mayo 2026</span>
+      <span>📍 Perú &amp; Latinoamérica</span>
+      <span>📄 4 Artículos</span>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">8.8%</div>
+        <div class="stat-label">Desempleo juvenil en Perú<br>(15–24 años, 2024)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1.5M</div>
+        <div class="stat-label">Jóvenes peruanos que ni<br>estudian ni trabajan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">420K</div>
+        <div class="stat-label">Jóvenes emigraron en 2022<br>por falta de oportunidades</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTÍCULOS -->
+  <section class="articles-section" id="articulos">
+    <h2 class="section-heading">Artículos destacados</h2>
+
+    <!-- Artículo featured -->
+    <div class="article-featured">
+      <img
+        src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=600&q=80"
+        alt="Equipo joven trabajando en oficina moderna"
+        onerror="this.style.background='#EEEDFE';this.removeAttribute('src')"
+      >
+      <div class="article-body">
+        <span class="tag tag-purple">Análisis</span>
+        <div class="article-title">El desempleo juvenil en Perú: causas, cifras y caminos de salida</div>
+        <div class="article-excerpt">La tasa de desempleo juvenil en el Perú cuadruplica la de los adultos. La capital concentra la mayoría de las inversiones y empleos formales, dejando a muchas regiones con alta informalidad. ¿Qué hay detrás de este fenómeno y qué pueden hacer los jóvenes hoy?</div>
+        <div class="article-footer">
+          <span>⏱ 5 min · 10 mayo 2026</span>
+          <a class="read-more" href="articulo-desempleo-juvenil.html">Leer más →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid de 3 artículos -->
+    <div class="articles-grid">
+
+      <div class="article-card">
+        <img
+          src="https://images.unsplash.com/photo-1552581234-26160f608093?w=500&q=80"
+          alt="Taller de formación laboral para jóvenes"
+          onerror="this.style.background='#E1F5EE';this.removeAttribute('src')"
+        >
+        <div class="article-body">
+          <span class="tag tag-teal">Salud mental</span>
+          <div class="article-title">Antes de hablar de empleo: la salud mental que nadie ve</div>
+          <div class="article-excerpt">Ansiedad y presión social afectan la capacidad de los jóvenes para sostenerse en el mercado laboral. World Vision Perú abre el debate.</div>
+          <div class="article-footer">
+            <span>⏱ 4 min · 27 mar 2026</span>
+            <a class="read-more" href="articulo-salud-mental.html">Leer →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <img
+          src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=500&q=80"
+          alt="Joven aprendiendo habilidades digitales con laptop"
+          onerror="this.style.background='#EAF3DE';this.removeAttribute('src')"
+        >
+        <div class="article-body">
+          <span class="tag tag-green">Habilidades</span>
+          <div class="article-title">Las habilidades blandas que el mercado exige hoy</div>
+          <div class="article-excerpt">Comunicación, trabajo en equipo e inteligencia emocional: el programa Jóvenes Productivos del MTPE ya las incorpora en su formación.</div>
+          <div class="article-footer">
+            <span>⏱ 3 min · 26 jun 2025</span>
+            <a class="read-more" href="articulo-habilidades-blandas.html">Leer →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <img
+          src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=500&q=80"
+          alt="Jóvenes profesionales en reunión de trabajo"
+          onerror="this.style.background='#FAECE7';this.removeAttribute('src')"
+        >
+        <div class="article-body">
+          <span class="tag tag-coral">Políticas</span>
+          <div class="article-title">Subsidio del 30% para el primer empleo: "Mi Primera Chamba"</div>
+          <div class="article-excerpt">El Congreso debate financiar el 30% del sueldo de jóvenes de 18–29 años en su primera contratación formal en el sector privado.</div>
+          <div class="article-footer">
+            <span>⏱ 3 min · 9 may 2026</span>
+            <a class="read-more" href="articulo-subsidio-primer-empleo.html">Leer →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="videos-section" id="videos">
+    <h2 class="section-heading">▶ Videos recomendados</h2>
+    <div class="videos-grid">
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=KpdxlQU54WE" target="_blank">
+        <div class="video-thumb vt1">
+          <div class="play-btn">▶</div>
+          <span class="yt-badge">YouTube</span>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Empleo juvenil en América Latina: precariedad en un entorno cambiante</div>
+          <div class="video-sub">Análisis regional · YouTube</div>
+        </div>
+      </a>
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=CzCK34EC5HQ" target="_blank">
+        <div class="video-thumb vt2">
+          <div class="play-btn">▶</div>
+          <span class="yt-badge">YouTube</span>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Las habilidades que te consiguen trabajo en cualquier parte del mundo</div>
+          <div class="video-sub">Oct 2025 · YouTube</div>
+        </div>
+      </a>
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=jmzz3H5fuNo" target="_blank">
+        <div class="video-thumb vt3">
+          <div class="play-btn">▶</div>
+          <span class="yt-badge">YouTube</span>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Desafíos y oportunidades en políticas de empleo juvenil</div>
+          <div class="video-sub">Ideatón Empleo Juvenil · YouTube</div>
+        </div>
+      </a>
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=h1iHMh8v9X4" target="_blank">
+        <div class="video-thumb vt4">
+          <div class="play-btn">▶</div>
+          <span class="yt-badge">YouTube</span>
+        </div>
+        <div class="video-info">
+          <div class="video-title">¿Por qué la gente joven no encuentra buenos trabajos?</div>
+          <div class="video-sub">Debate laboral · YouTube</div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section class="tips-section" id="tips">
+    <h2 class="section-heading" style="color:var(--purple-dark)">💡 Claves para mejorar tu empleabilidad</h2>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🎓</div>
+        <div class="tip-text">
+          <strong>Certifícate</strong>
+          <span>Busca programas gratuitos como Jóvenes Productivos del MTPE para formalizar tus habilidades.</span>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🤝</div>
+        <div class="tip-text">
+          <strong>Trabaja tus soft skills</strong>
+          <span>Comunicación, trabajo en equipo y adaptabilidad son tan valoradas como el conocimiento técnico.</span>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌐</div>
+        <div class="tip-text">
+          <strong>Haz networking</strong>
+          <span>Construir relaciones profesionales puede abrir puertas que el currículum no logra por sí solo.</span>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">💻</div>
+        <div class="tip-text">
+          <strong>Aprende herramientas digitales</strong>
+          <span>El manejo de plataformas digitales es hoy un requisito básico en casi todos los sectores.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="https://www.gob.pe/jovenes-productivos" target="_blank">Jóvenes Productivos</a>
+    <a href="https://www2.trabajo.gob.pe" target="_blank">Ministerio de Trabajo</a>
+    <a href="https://elmontonero.pe/columnas/generacion-de-empleo-juvenil-en-el-peru" target="_blank">El Montonero</a>
+    <a href="https://worldvision.pe" target="_blank">World Vision Perú</a>
+  </div>
+  <p><strong>UNIVERSIDAD CESAR VALLEJO</strong> &nbsp;·&nbsp; Mayo 2026 &nbsp;·&nbsp; Hecho para jóvenes peruanos</p>
+</footer>
+
+</body>
+</html>
